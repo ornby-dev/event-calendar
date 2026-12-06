@@ -119,6 +119,29 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:
 <div class="toast" id="toast" role="status"></div>
 
 <style>
+.closed{position:fixed;inset:0;z-index:7;display:none;place-items:center;padding:20px;background:rgba(6,10,35,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.closed.on{display:grid}
+.notice{position:relative;width:min(440px,100%);background:var(--paper);color:#2a2340;border-radius:6px;padding:26px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:rotate(-1.5deg);background-image:repeating-linear-gradient(transparent 0 31px,#e7ddc8 31px 32px);animation:pop .4s ease-out}
+.notice::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:20px;margin-left:-45px;background:rgba(255,255,255,.7);transform:rotate(2deg)}
+.notice .k{font-size:12px;font-weight:900;letter-spacing:.12em;color:#8a7f9f}
+.notice h2{margin:4px 0 10px;font-size:26px;line-height:1.15;font-weight:900}
+.notice p{font-family:Caveat,cursive;font-size:24px;line-height:32px;margin:0 0 6px}
+.notice .stamp{position:absolute;right:14px;top:18px;border:3px solid var(--red);color:var(--red);font-weight:900;font-size:20px;letter-spacing:.1em;padding:2px 10px;border-radius:6px;transform:rotate(12deg);opacity:.85}
+.notice .ps2{margin-top:12px;font-size:14px;color:#6b6283}
+</style>
+<div class="closed" id="closed" role="alertdialog" aria-modal="true" aria-labelledby="ct">
+  <div class="notice">
+    <div class="stamp">ЖАБЫҚ</div>
+    <div class="k">ХАБАРЛАНДЫРУ</div>
+    <h2 id="ct">Пошта уақытша жабық 🔒</h2>
+    <p>Себебі: оқырман табылмады.</p>
+    <p>Статистика бойынша соңғы күндері бұл сайтқа ешкім кірмеген. Эльф Шыршабек серверді өшіріп, демалысқа кетті.</p>
+    <p>Қашан ашылады — белгісіз. Мүмкін ертең, мүмкін ешқашан 🤷‍♂️</p>
+    <div class="ps2">Аяз ата әкімшілігі. Шағымдар қабылданбайды.</div>
+  </div>
+</div>
+
+<style>
 .dlg{position:fixed;inset:0;z-index:4;display:none;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(3px);background:rgba(6,10,35,.7);backdrop-filter:blur(3px)}
 .dlg.on{display:grid}
 .sheet{position:relative;width:min(520px,100%);max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper);color:#2a2340;border-radius:6px;padding:28px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);background-image:repeating-linear-gradient(transparent 0 33px,#e7ddc8 33px 34px);animation:pop .35s ease-out}
@@ -211,6 +234,8 @@ const L=[
 ["Акберен,\nсен айттың: «Аяз атаға көп хат жаз».\nҚанша екенін айтпадың. Сондықтан 28 хат жаздым, бір очередь тұрдым, үш справка тапсырдым, жеті морковка жұмсадым және бір эльфті самозанятый қылдым.\nПодарок алған жоқпын. Аяз ата айтты: ол подарок емес, ол адам. Мен согласен.\nБірақ бір нәрсе алдым: сен күнде осында кіріп, оқып жүрдің. Маған бұл жеткілікті болды.\nЖаңа жылың құтты болсын! ✨\nP.S. Хат саны 29 болды. Енді, мүмкін, бір кофе? Без очереди ☕🙂","Аяз ата бұл хатқа жауап бермейді — бұл хат оған емес.\nТек есіктің сыртында эльфтермен бірге күтіп тұр 🎅👀\nЖаңа жылдарыңызбен! 🎄","Рахмет, Акберен. Бір сторис, бір шутка — және тұтас декабрь күлкімен өтті.\nЖаңа жылда улыбкаң көп болсын, ал оның себептері одан да көп ✨\nКофе туралы шын айттым. Очередь жоқ, справка жоқ — тек сенің қалауың бойынша 🙂"]
 ];
 const N=L.length,START=2;
+const CLOSED=true; // true — пошта жабық (плашка), false — сайт обычный
+if(CLOSED){document.getElementById('closed').classList.add('on');document.body.classList.add('lock');document.querySelectorAll('header,main,footer').forEach(e=>e.inert=true)}
 const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Almaty',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
 let open;
 if(p[0]>2026)open=N;else if(p[0]<2026||p[1]<12)open=0;else open=Math.max(0,Math.min(N,p[2]-START+1));

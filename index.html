@@ -144,6 +144,18 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:
     <button class="ok" id="sok">Рахмет, Шыршабек 🧝‍♂️</button>
   </div>
 </div>
+<div class="closed" id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="notice">
+    <div class="stamp">ЖАҢА</div>
+    <div class="k">ЭЛЬФ ДҮКЕНІ</div>
+    <h2 id="rt">Снежинка жина ❄</h2>
+    <p>Шыршабек сыйлық дүкенін ашпақ. Ережесі қарапайым:</p>
+    <p>• күн сайын кір — +3 ❄<br>• бүгінгі хатты бүгін аш — +1 ❄<br>• «💌 Тек саған»-ды бүгін аш — +2 ❄</p>
+    <p>Кешіккен хат оқылады, бірақ снежинка бермейді. Эльф қатал 🧝‍♂️</p>
+    <div class="ps2">Дүкен 31 желтоқсанда ашылады. Сыйлықтар сол жерде 🎁</div>
+    <button class="ok" id="rok">Түсіндім ❄</button>
+  </div>
+</div>
 <div class="closed" id="shop" role="dialog" aria-modal="true" aria-labelledby="sht">
   <div class="notice">
     <div class="stamp">АШЫҚ</div>
@@ -292,7 +304,7 @@ const toast=(m,d=2200)=>{const t=$('toast');t.textContent=m;t.classList.add('on'
 const hi=()=>{let d=[];try{d=JSON.parse(localStorage.getItem('hattar-days')||'[]')}catch(e){}const k=p.join('-');if(d.includes(k))return;d.push(k);try{localStorage.setItem('hattar-days',JSON.stringify(d))}catch(e){}
   const m=["Эльф Шыршабек бүгін есік алдында күтіп тұрды. Келдің! 🧝‍♂️✨","Эльф журналына жазды: «Акберен келді. Бәрі жақсы» 📒","Шыршабек енді санауды ұмытпайды: барлығы "+d.length+" күн белгіленді ✍️","Бүгін де келгенің үшін рахмет 🥹 Аяз ата да көрді 🎅","Эльф сервер жанында тұрып: «Мінеки, оқырман бар!» деп айқайлады 📣"];
   if(d.length>=5&&!localStorage.secret5){const c=$('secret');c.classList.add('on');document.body.classList.add('lock');$('sok').onclick=()=>{localStorage.secret5=1;updPts();toast('+5 ❄ эльфтен бонус!',3500);c.classList.remove('on');document.body.classList.remove('lock')};return}
-  setTimeout(()=>toast(m[d.length%m.length]+' +3 ❄',5000),600);updPts()};
+  setTimeout(()=>toast(m[d.length%m.length]+' +3 ❄',5000),600);updPts();if(!localStorage.rules)setTimeout(rules,1500)};
 
 // эльфке сәлем: Telegram ник жаз, бос болса батырма жасырын
 const TG='orn_by';
@@ -311,7 +323,9 @@ if(!OT.l){OT.l={...seen};OT.p={...psSeen};otSave()}
 const ot=(k,i)=>{if(i===open-1){OT[k][i]=1;otSave()}};
 function pts(){return Object.keys(ld('hattar-days')).length*3+Object.keys(OT.l).length+Object.keys(OT.p).length*2+(localStorage.secret5?5:0)}
 function updPts(){const b=$('pts');if(b)b.textContent=`❄ ${pts()} снежинка${open>=N?' · Эльф дүкені ашық 🎁':''}`}
-$('pts').onclick=()=>{if(open<N)return toast('Снежинка жина ❄ Эльф дүкені 31 желтоқсанда ашылады 🎁',3500);
+const rules=()=>{$('rules').classList.add('on');document.body.classList.add('lock')};
+$('rok').onclick=()=>{localStorage.rules=1;$('rules').classList.remove('on');document.body.classList.remove('lock')};
+$('pts').onclick=()=>{if(open<N)return rules();
   const n=pts(),g=localStorage.gift;$('shn').textContent=n;
   $('gifts').innerHTML=GIFTS.map(([t,c],i)=>`<button class="gift${g===t?' pick':''}" data-i="${i}" ${n<c||g&&g!==t?'disabled':''}><span>${t}</span><span>${g===t?'✓ таңдалды':n<c?'тағы '+(c-n)+' ❄':c+' ❄'}</span></button>`).join('');
   $('shop').classList.add('on');document.body.classList.add('lock')};

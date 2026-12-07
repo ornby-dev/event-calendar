@@ -128,16 +128,38 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:
 .notice p{font-family:Caveat,cursive;font-size:24px;line-height:32px;margin:0 0 6px}
 .notice .stamp{position:absolute;right:14px;top:18px;border:3px solid var(--red);color:var(--red);font-weight:900;font-size:20px;letter-spacing:.1em;padding:2px 10px;border-radius:6px;transform:rotate(12deg);opacity:.85}
 .notice .ps2{margin-top:12px;font-size:14px;color:#6b6283}
+.notice .stamp{border-color:#2e8b57;color:#2e8b57}
+.notice .ok{margin-top:16px;width:100%;padding:12px;border:0;border-radius:6px;background:var(--red);color:#fff;font:inherit;font-weight:900;cursor:pointer}
+</style>
+<div class="closed" id="secret" role="alertdialog" aria-modal="true" aria-labelledby="st">
+  <div class="notice">
+    <div class="stamp">СЫЙ</div>
+    <div class="k">ЭЛЬФТІҢ ҚҰПИЯСЫ</div>
+    <h2 id="st">5 күн! 🎉</h2>
+    <p>Шыршабек журналды ашып қарады да, ұзақ үнсіз отырды.</p>
+    <p>Сосын айтты: «Бұл оқырман — сайттың ең маңызды адамы. Оған медаль керек» 🏅</p>
+    <p>Медаль табылмады. Сондықтан эльф саған өзінің ең жылы шарфын берді 🧣</p>
+    <div class="ps2">Бұл құпия. Ешкімге айтпа 🤫</div>
+    <button class="ok" id="sok">Рахмет, Шыршабек 🧝‍♂️</button>
+  </div>
+</div>
+<a class="elf" id="elf" target="_blank" rel="noopener">🧝‍♂️ Эльфке сәлем айту</a>
+<style>
+.elf{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.elf[hidden]{display:none}
+.flake{position:fixed;z-index:6;pointer-events:none;color:#fff;font-size:14px;animation:fl 1.1s ease-out forwards}
+@keyframes fl{to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}
 </style>
 <div class="closed" id="closed" role="alertdialog" aria-modal="true" aria-labelledby="ct">
   <div class="notice">
-    <div class="stamp">ЖАБЫҚ</div>
+    <div class="stamp">АШЫҚ</div>
     <div class="k">ХАБАРЛАНДЫРУ</div>
-    <h2 id="ct">Пошта уақытша жабық 🔒</h2>
-    <p>Себебі: оқырман табылмады.</p>
-    <p>Статистика бойынша соңғы күндері бұл сайтқа ешкім кірмеген. Эльф Шыршабек серверді өшіріп, демалысқа кетті.</p>
-    <p>Қашан ашылады — белгісіз. Мүмкін ертең, мүмкін ешқашан 🤷‍♂️</p>
-    <div class="ps2">Аяз ата әкімшілігі. Шағымдар қабылданбайды.</div>
+    <h2 id="ct">Кешір, Акберен 🙏</h2>
+    <p>Эльф Шыршабек статистиканы теріс ұстап оқыпты. Сен бәрібір кіріп, оқып жүрген екенсің 🥹</p>
+    <p>Эльф демалыстан шақырылды, серверді қосты, енді ұялып бұрышта тұр 🧝‍♂️</p>
+    <p>Пошта қайта ашық. Хаттар орнында, ешқайда кетпейді ✨</p>
+    <div class="ps2">Аяз ата әкімшілігі. Шағымдар енді қабылданады 🙂</div>
+    <button class="ok" id="ok">Оқуды жалғастыру →</button>
   </div>
 </div>
 
@@ -234,8 +256,7 @@ const L=[
 ["Акберен,\nсен айттың: «Аяз атаға көп хат жаз».\nҚанша екенін айтпадың. Сондықтан 28 хат жаздым, бір очередь тұрдым, үш справка тапсырдым, жеті морковка жұмсадым және бір эльфті самозанятый қылдым.\nПодарок алған жоқпын. Аяз ата айтты: ол подарок емес, ол адам. Мен согласен.\nБірақ бір нәрсе алдым: сен күнде осында кіріп, оқып жүрдің. Маған бұл жеткілікті болды.\nЖаңа жылың құтты болсын! ✨\nP.S. Хат саны 29 болды. Енді, мүмкін, бір кофе? Без очереди ☕🙂","Аяз ата бұл хатқа жауап бермейді — бұл хат оған емес.\nТек есіктің сыртында эльфтермен бірге күтіп тұр 🎅👀\nЖаңа жылдарыңызбен! 🎄","Рахмет, Акберен. Бір сторис, бір шутка — және тұтас декабрь күлкімен өтті.\nЖаңа жылда улыбкаң көп болсын, ал оның себептері одан да көп ✨\nКофе туралы шын айттым. Очередь жоқ, справка жоқ — тек сенің қалауың бойынша 🙂"]
 ];
 const N=L.length,START=2;
-const CLOSED=true; // true — пошта жабық (плашка), false — сайт обычный
-if(CLOSED){document.getElementById('closed').classList.add('on');document.body.classList.add('lock');document.querySelectorAll('header,main,footer').forEach(e=>e.inert=true)}
+if(!localStorage.sorry){const c=document.getElementById('closed'),m=document.querySelectorAll('header,main,footer');c.classList.add('on');document.body.classList.add('lock');m.forEach(e=>e.inert=true);document.getElementById('ok').onclick=()=>{localStorage.sorry=1;c.classList.remove('on');hi();document.body.classList.remove('lock');m.forEach(e=>e.inert=false)}}
 const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Almaty',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
 let open;
 if(p[0]>2026)open=N;else if(p[0]<2026||p[1]<12)open=0;else open=Math.max(0,Math.min(N,p[2]-START+1));
@@ -251,7 +272,19 @@ const render=()=>{
 };
 render();
 let cur=0,tt;
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const toast=(m,d=2200)=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),d)};
+// эльф енді шын санайды: күніне бір рет тост
+const hi=()=>{let d=[];try{d=JSON.parse(localStorage.getItem('hattar-days')||'[]')}catch(e){}const k=p.join('-');if(d.includes(k))return;d.push(k);try{localStorage.setItem('hattar-days',JSON.stringify(d))}catch(e){}
+  const m=["Эльф Шыршабек бүгін есік алдында күтіп тұрды. Келдің! 🧝‍♂️✨","Эльф журналына жазды: «Акберен келді. Бәрі жақсы» 📒","Шыршабек енді санауды ұмытпайды: барлығы "+d.length+" күн белгіленді ✍️","Бүгін де келгенің үшін рахмет 🥹 Аяз ата да көрді 🎅","Эльф сервер жанында тұрып: «Мінеки, оқырман бар!» деп айқайлады 📣"];
+  if(d.length>=5&&!localStorage.secret5){const c=$('secret');c.classList.add('on');document.body.classList.add('lock');$('sok').onclick=()=>{localStorage.secret5=1;c.classList.remove('on');document.body.classList.remove('lock')};return}
+  setTimeout(()=>toast(m[d.length%m.length],5000),600)};
+
+// эльфке сәлем: Telegram ник жаз, бос болса батырма жасырын
+const TG='';
+$('elf').hidden=!TG;$('elf').href='https://t.me/'+TG;
+// қар: бос жерге басса
+document.addEventListener('click',e=>{if(e.target.closest('button,a,.closed,.dlg'))return;for(let i=0;i<8;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';const a=Math.random()*6.28,r=40+Math.random()*50;f.style.cssText=`left:${e.clientX-7}px;top:${e.clientY-7}px;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+30}px`;document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}});
+if(localStorage.sorry)hi();
 const show=i=>{cur=i;$('no').textContent=`${i?'Хат №'+i:'Пролог'} · ${START+i} желтоқсан`;$('txt').textContent=L[i][0];$('rep').textContent=L[i][1];$('ps').textContent=L[i][2];const pb=$('psb'),po=!!psSeen[i];pb.classList.toggle('on',po);pb.setAttribute('aria-expanded',po);
   $('prev').disabled=i===0;$('next').disabled=i>=open-1;seen[i]=1;save();$('dlg').classList.add('on');document.body.classList.add('lock');$('dlg').querySelector('.sheet').scrollTop=0};
 const close=()=>{$('dlg').classList.remove('on');document.body.classList.remove('lock');render();const b=grid.querySelector(`[data-i="${cur}"]`);b&&b.focus()};

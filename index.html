@@ -113,6 +113,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:
 </style>
 <main class="wrap">
   <p class="hint">Әр күні бір конверт ашылады. Бүгінгісі жылтырап тұр ✨ Ертеңгісін ашуға тырыспа, бәрібір ашылмайды 😏</p>
+  <button class="pts" id="pts"></button>
   <div class="grid" id="grid"></div>
 </main>
 <footer>Аяз ата, барлық хаттар бір ғана заявкаға қатысты. Изменений не будет.</footer>
@@ -143,10 +144,24 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:
     <button class="ok" id="sok">Рахмет, Шыршабек 🧝‍♂️</button>
   </div>
 </div>
+<div class="closed" id="shop" role="dialog" aria-modal="true" aria-labelledby="sht">
+  <div class="notice">
+    <div class="stamp">АШЫҚ</div>
+    <div class="k">ЭЛЬФ ДҮКЕНІ</div>
+    <h2 id="sht">Сенде <span id="shn"></span> ❄</h2>
+    <p>Бір сыйлық таңда. Эльф Аяз атаға өзі жеткізеді 🧝‍♂️</p>
+    <div id="gifts"></div>
+    <button class="ok" id="shx">Кейін</button>
+  </div>
+</div>
 <a class="elf" id="elf" target="_blank" rel="noopener">🧝‍♂️ Эльфке сәлем айту</a>
 <style>
 .elf{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .elf[hidden]{display:none}
+.pts{display:block;margin:0 auto 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-weight:900;cursor:pointer}
+.gift{display:flex;justify-content:space-between;gap:10px;width:100%;margin:8px 0 0;padding:10px 12px;border:2px solid #2a2340;border-radius:6px;background:#fff;color:#2a2340;font-weight:700;text-align:left;cursor:pointer}
+.gift:disabled{opacity:.45;cursor:default}
+.gift.pick{background:var(--gold)}
 .flake{position:fixed;z-index:6;pointer-events:none;color:#fff;font-size:14px;animation:fl 1.1s ease-out forwards}
 @keyframes fl{to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}
 </style>
@@ -276,18 +291,38 @@ const toast=(m,d=2200)=>{const t=$('toast');t.textContent=m;t.classList.add('on'
 // эльф енді шын санайды: күніне бір рет тост
 const hi=()=>{let d=[];try{d=JSON.parse(localStorage.getItem('hattar-days')||'[]')}catch(e){}const k=p.join('-');if(d.includes(k))return;d.push(k);try{localStorage.setItem('hattar-days',JSON.stringify(d))}catch(e){}
   const m=["Эльф Шыршабек бүгін есік алдында күтіп тұрды. Келдің! 🧝‍♂️✨","Эльф журналына жазды: «Акберен келді. Бәрі жақсы» 📒","Шыршабек енді санауды ұмытпайды: барлығы "+d.length+" күн белгіленді ✍️","Бүгін де келгенің үшін рахмет 🥹 Аяз ата да көрді 🎅","Эльф сервер жанында тұрып: «Мінеки, оқырман бар!» деп айқайлады 📣"];
-  if(d.length>=5&&!localStorage.secret5){const c=$('secret');c.classList.add('on');document.body.classList.add('lock');$('sok').onclick=()=>{localStorage.secret5=1;c.classList.remove('on');document.body.classList.remove('lock')};return}
-  setTimeout(()=>toast(m[d.length%m.length],5000),600)};
+  if(d.length>=5&&!localStorage.secret5){const c=$('secret');c.classList.add('on');document.body.classList.add('lock');$('sok').onclick=()=>{localStorage.secret5=1;updPts();toast('+5 ❄ эльфтен бонус!',3500);c.classList.remove('on');document.body.classList.remove('lock')};return}
+  setTimeout(()=>toast(m[d.length%m.length]+' +3 ❄',5000),600);updPts()};
 
 // эльфке сәлем: Telegram ник жаз, бос болса батырма жасырын
-const TG='';
+const TG='orn_by';
 $('elf').hidden=!TG;$('elf').href='https://t.me/'+TG;
 // қар: бос жерге басса
 document.addEventListener('click',e=>{if(e.target.closest('button,a,.closed,.dlg'))return;for(let i=0;i<8;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';const a=Math.random()*6.28,r=40+Math.random()*50;f.style.cssText=`left:${e.clientX-7}px;top:${e.clientY-7}px;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+30}px`;document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}});
+
+// бонус: ❄ снежинкалар → эльф дүкені (соңғы хат ашылғанда)
+// баға: кофе әрқашан жетеді, ең қымбатына барлығы дерлік керек
+// бәрі қашықтан: доставка оның қаласында, құпия — почтамен (коробка: хаттар қағазда + эльф)
+const GIFTS=[['☕ Кофе есікке дейін, очередьсіз',20],['🍫 Шоколад + эльфтің хаты',50],['🧣 Эльфтің шарфы, енді шынайы',90],['🎁 Аяз атаның үлкен құпиясы (почтамен келеді 📦)',140]];
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+// хат пен PS тек өз күнінде ашылса ғана есептеледі; бұрын ашылғандары бір рет көшіріледі
+const OT=ld('hattar-ot');const otSave=()=>{try{localStorage.setItem('hattar-ot',JSON.stringify(OT))}catch(e){}};
+if(!OT.l){OT.l={...seen};OT.p={...psSeen};otSave()}
+const ot=(k,i)=>{if(i===open-1){OT[k][i]=1;otSave()}};
+function pts(){return Object.keys(ld('hattar-days')).length*3+Object.keys(OT.l).length+Object.keys(OT.p).length*2+(localStorage.secret5?5:0)}
+function updPts(){const b=$('pts');if(b)b.textContent=`❄ ${pts()} снежинка${open>=N?' · Эльф дүкені ашық 🎁':''}`}
+$('pts').onclick=()=>{if(open<N)return toast('Снежинка жина ❄ Эльф дүкені 31 желтоқсанда ашылады 🎁',3500);
+  const n=pts(),g=localStorage.gift;$('shn').textContent=n;
+  $('gifts').innerHTML=GIFTS.map(([t,c],i)=>`<button class="gift${g===t?' pick':''}" data-i="${i}" ${n<c||g&&g!==t?'disabled':''}><span>${t}</span><span>${g===t?'✓ таңдалды':n<c?'тағы '+(c-n)+' ❄':c+' ❄'}</span></button>`).join('');
+  $('shop').classList.add('on');document.body.classList.add('lock')};
+$('gifts').onclick=e=>{const b=e.target.closest('.gift');if(!b||b.disabled)return;const t=GIFTS[b.dataset.i][0];
+  localStorage.gift=t;window.open('https://t.me/'+TG+'?text='+encodeURIComponent('Шыршабек, мен таңдадым: '+t+' 🎄'),'_blank');$('pts').onclick()};
+$('shx').onclick=()=>{$('shop').classList.remove('on');document.body.classList.remove('lock')};
+updPts();
 if(localStorage.sorry)hi();
 const show=i=>{cur=i;$('no').textContent=`${i?'Хат №'+i:'Пролог'} · ${START+i} желтоқсан`;$('txt').textContent=L[i][0];$('rep').textContent=L[i][1];$('ps').textContent=L[i][2];const pb=$('psb'),po=!!psSeen[i];pb.classList.toggle('on',po);pb.setAttribute('aria-expanded',po);
-  $('prev').disabled=i===0;$('next').disabled=i>=open-1;seen[i]=1;save();$('dlg').classList.add('on');document.body.classList.add('lock');$('dlg').querySelector('.sheet').scrollTop=0};
-const close=()=>{$('dlg').classList.remove('on');document.body.classList.remove('lock');render();const b=grid.querySelector(`[data-i="${cur}"]`);b&&b.focus()};
+  $('prev').disabled=i===0;$('next').disabled=i>=open-1;seen[i]=1;save();ot('l',i);$('dlg').classList.add('on');document.body.classList.add('lock');$('dlg').querySelector('.sheet').scrollTop=0};
+const close=()=>{updPts();$('dlg').classList.remove('on');document.body.classList.remove('lock');render();const b=grid.querySelector(`[data-i="${cur}"]`);b&&b.focus()};
 const teases=['Әлі ерте! Шыда 😏','Ашылмайды. Ертең кел 🙃','Аяз ата көріп тұр 👀','Подглядывать нельзя 🤫'];
 grid.addEventListener('click',e=>{const b=e.target.closest('.env');if(!b)return;const i=+b.dataset.i;
   if(i>=open){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(`${teases[i%teases.length]} Ашылады: ${START+i} желтоқсан`);return}
@@ -295,7 +330,7 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.env');if(!b)return;
   const o=$('oe'),en=o.firstElementChild;o.classList.add('on');en.replaceWith(en.cloneNode(true));
   setTimeout(()=>{show(i);o.classList.remove('on')},1050)});
 $('x').addEventListener('click',close);
-$('psb').addEventListener('click',()=>{const pb=$('psb');if(pb.classList.contains('on'))return;pb.classList.add('on');pb.setAttribute('aria-expanded','true');psSeen[cur]=1;try{localStorage.setItem('hattar-ps2',JSON.stringify(psSeen))}catch(e){}});
+$('psb').addEventListener('click',()=>{const pb=$('psb');if(pb.classList.contains('on'))return;pb.classList.add('on');pb.setAttribute('aria-expanded','true');psSeen[cur]=1;try{localStorage.setItem('hattar-ps2',JSON.stringify(psSeen))}catch(e){}ot('p',cur);updPts()});
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')close()});
 $('prev').addEventListener('click',()=>cur>0&&show(cur-1));
 $('next').addEventListener('click',()=>cur<open-1&&show(cur+1));
